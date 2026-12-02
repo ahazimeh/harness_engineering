@@ -20,3 +20,28 @@ It's all an Environment Issue
     -Is disposable (solving the reset problem)
     -Can be replicated (Solving the templating problem)
     -Can be spawned multiple times (Solving the concurrency problem)
+
+Conatainerised Execution with Dockor
+    Design Decisions:
+        -Session-scoped containers, not per-command
+        -We bind-mount the Worksapce
+        -Orphan cleanup on startup
+        -Placeholder image for now, custom Dockerfile in the next lesson `python:3.11-slim`
+        -Writing pattern - module-level sandbox with a setter "_sandbox". "set_sandbox(sb)"
+
+
+Pre-Configuring the Agent's Environment - Runtimes, CLIs, and Notejs in the Dockerfile
+    Design Decisions:
+        -Base image - Pinning to a Specific Official Python image, "python:3.11-slim-bookworm"
+        -Installing Node.js 20 LTS via NodeSource
+        -CLIs - we add a toolbelt complete enough for the coding agent to perform all the tasks it needs to perform
+
+docker build -f .\harness\sandbox\Dockerfile -t agent-harness:0.1 .
+
+Fetch news.ycombinator.com
+Parse the top 20 story rows
+Capture four fields per story: title, URL, ponits, comments
+Install any Phython libraries it needs (inside the sandbox)
+Write the result as hn_top20json in the workspace
+
+docker images agent-harness

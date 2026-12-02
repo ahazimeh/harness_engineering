@@ -3,6 +3,8 @@ name = "agent-harness"
 version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
+    "docker>=7.0",
     "openai>=1.50.0",
     "python-dotenv>=1.0.0",
+    "tavily-python>=0.5",
 ]

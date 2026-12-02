@@ -1,0 +1,27 @@
+The knowledge gap problem
+    The Training Cutoff
+    Private Data
+
+Why Fine-tuning does not work
+    Cost
+    Time (catastrophic forgetting)
+    Ownership (off llm model)
+    Frequency (train at every single change?)
+
+Context Injection - The Only Mechanism at Interference Time
+    In-Context Learning
+
+Web Search Integration
+    We need a Search Service (The Options)
+        Google Custom Search / SertAPI
+        Brave Search API
+        DuckDuckGo Instant Answer API
+        Perplexity API
+        Tavily
+    Why we will be using Tavily
+        Designed for this use case
+        Answer summary is genuinely useful.
+        Free tier is enough for the course
+        Simple integration
+
+uv add "tavily-python>=0.5"
