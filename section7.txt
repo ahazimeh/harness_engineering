@@ -27,21 +27,25 @@ Web Search Integration
 uv add "tavily-python>=0.5"
 
 Private Data injection with RAG
-#How RAG works
-    -Loading
-    -Chuncking
-    -Embedding and Indexing
-    -Retrieval (Searching)
-#What we are building
-    -Tool-call logging in the dispatcher
-    -A knowledge directory at the project root (knowledge/)
-    -An Indexing system and Indexer CLI Command
-    -A recall() tool
-    -Prompt Guidance
-#Design Decisions
-    -OpenAI Embedding, not local
-    -ChromaDB embedded, not a hosted vector DB
-    -knowledge documents to be located at project root and not in /workspace folder
-    -Explicit  indexing via CLI, not auto-index on startup
-    -Model controlled retrieval with recall() tool
-    -Chunking using recursive splitter , ~500 tokens per chunk with ~50 overlap
+    #How RAG works
+        -Loading
+        -Chuncking
+        -Embedding and Indexing
+        -Retrieval (Searching)
+    #What we are building
+        -Tool-call logging in the dispatcher
+        -A knowledge directory at the project root (knowledge/)
+        -An Indexing system and Indexer CLI Command
+        -A recall() tool
+        -Prompt Guidance
+    #Design Decisions
+        -OpenAI Embedding, not local
+        -ChromaDB embedded, not a hosted vector DB
+        -knowledge documents to be located at project root and not in /workspace folder
+        -Explicit  indexing via CLI, not auto-index on startup
+        -Model controlled retrieval with recall() tool
+        -Chunking using recursive splitter , ~500 tokens per chunk with ~50 overlap
+
+uv add "chromadb>=0.5"
+
+uv run python -m harness.rag_index
