@@ -49,3 +49,12 @@ Private Data injection with RAG
 uv add "chromadb>=0.5"
 
 uv run python -m harness.rag_index
+
+#Hands On Task - Kafka Migration
+    Ask the agent to produce a migration plan for Acme Corp's Kafka client library.
+    
+    In one prompt, the agent should:
+        - Look up our current Kafka usage via recall (specifically, our Kafka ADR)
+        - Search for the current Kafka client library version via web_search
+        - Synthesize - connect the breaking changes back to our specific patterns (Kafka MSK, event replay, high-throughput consumers)
+        - Write the plan as kafka_migration_plan.md in the workspace
