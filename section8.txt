@@ -1,0 +1,36 @@
+# Dealing with Content Rot
+    # Your Role As a Context Engineer
+        -Assembling Context
+        -Managing the Context Window
+        -Dealing with Context Rot
+    # Context Rot: Five (5) Failure Modes
+        -Lost in the middle: Models pay more attention to content at the beginning and end of their context than to content in the middle.
+        -Attention Dilution: Attention is a fixed resource. There's only so much to go around
+        -Distractor Amplification: Irrelevant content in context doesn't just fail to help - it actively hurts.
+        -Repetition Bias: Content that apears multiple times in context - even unintentionally - gets weighted more heavily
+        -Cost and Latency Compounding: More tokens = High costs/latency
+
+# Implementing Compaction
+    ## Steps
+        1- Detect (the limit of the context)
+        2- Summarize
+        3- Offload
+        4- Restart
+    ## Design Decisions
+        - Usage detection: Token-count threshold with sage.prompt_tokens
+            -Fixed threshold, not percentage-of-context-window
+            -Presserve the most recent N exchanges verbatim
+            -Summarization prompt in harness/prompts/compaction.txt
+            -Full history offloaded to .harness/context_log.jsonl
+            -Compaction runs between user turns only, never mid-ReAct-loop
+            -Manual /compact command for demonstration
+            -User-visible one-line notice
+
+#Tool Call Offloading
+    ## Design Decisions
+        - Character-count threshold, applied to all tools
+        - Head + tail truncation, not just head or just tail
+        - Per-event tool output files under .workspace/.tool_output/
+        - Offloading happens in ToolRegistry.dispatch()
+        - read() is never offloaded itself
+        - Prompt guidance on trucated outputs
