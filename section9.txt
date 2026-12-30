@@ -1,0 +1,41 @@
+# The Long-Horizon Challenge
+- Long-context: this is about a single session taht grows large.
+- Long-Horizon: This is about work that spans more than a single session.
+
+    ## Failure Modes (Long-Horizon)
+        - Failure Mode 1: Decomposition Failures (Planing It)
+            - Under-decomposition
+            - Over-decomposition
+            - Wrong-boundary decomposition
+            - Solution: Planning Support
+        - Failure MOde 2: Early Stopping (Executing It)
+            - The agent thinks it's done when it isn't.
+            - Solution: Ralph Loop
+        - Failure Mode 3: Incoherence (Keeping It Consisstent)
+            - The agent's later actions contract its earlier ones.
+            - Solution: Enforced Planning & Automatic Self-Verification
+
+# Planning Support
+    ## Design Decision
+        - Plan file inside the workspace (workspace/plan.md)
+        - A dedicated update_plan() tool - not the generic write()
+        - Strict markdown checkbox format
+
+        ```markdownk
+            # Plan: [goal]
+            ## Status: in progress
+            - [] Task 1
+            - [x] Task 2 (completed)
+            - [] Task 3
+                - Notes: [any notes added via update_plan]
+            
+            ## Log
+            - 2026-09-01T14:30:00 - Task 2 marked done
+            - 2026-09-01T14:15:00 - Plan created
+            ```
+            
+            - Harness injects periodic reminders
+            - Guidelines rules - the third defense layer
+            - When does the plan get created?
+            - Cleanup - delete when done
+            - Session-start injection
